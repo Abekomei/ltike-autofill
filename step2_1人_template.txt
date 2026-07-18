@@ -1,0 +1,11 @@
+javascript:(async function(){
+  const s=ms=>new Promise(r=>setTimeout(r,ms));
+  function clk(id){const e=document.getElementById(id);if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));}
+  function set(id,v){const e=document.getElementById(id);if(!e)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}
+
+  const cb=document.getElementById('q_1-同意した上で申し込みます');
+  if(cb){cb.checked=true;cb.dispatchEvent(new Event('change',{bubbles:true}));}
+  set('q_2','YOUR_MEMBER_ID');
+  clk('q_3-同行者はいない');
+  alert('入力完了！内容確認して「次へ」を押してください');
+})();

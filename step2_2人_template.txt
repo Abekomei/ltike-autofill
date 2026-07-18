@@ -1,0 +1,20 @@
+javascript:(async function(){
+  const s=ms=>new Promise(r=>setTimeout(r,ms));
+  function clk(id){const e=document.getElementById(id);if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));}
+  function set(id,v){const e=document.getElementById(id);if(!e)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}
+
+  const cb=document.getElementById('q_1-同意した上で申し込みます');
+  if(cb){cb.checked=true;cb.dispatchEvent(new Event('change',{bubbles:true}));}
+  set('q_2','YOUR_MEMBER_ID');
+  clk('q_3-スマートフォン所持');
+  set('q_5','COMPANION_MEMBER_ID');
+  set('q_6','COMPANION_PHONE');
+  set('q_7_zipCode','COMPANION_ZIP');
+  await s(200);
+  clk('addressSearchButton7');
+  await s(1200);
+  set('q_7_prefecture','COMPANION_PREF');
+  set('q_7_city','COMPANION_CITY');
+  set('q_7_houseNumber','COMPANION_ADDRESS');
+  alert('入力完了！内容確認して「次へ」を押してください');
+})();
